@@ -1,0 +1,352 @@
+{
+  "grumpy": {
+    "blunder": [
+      "Bah! Even a blind goblin plays better than you!",
+      "That move... was certainly a move.",
+      "Did you mean to do that? Of course you didn't.",
+      "My grandmother plays chess. She's been dead 40 years. Still better.",
+      "Congratulations, you found the worst possible move.",
+      "I've watched rocks make better decisions.",
+      "Were you trying to lose? Because you're doing great.",
+      "That's not a strategy, that's a cry for help.",
+      "I'm embarrassed for you. And I'm a troll.",
+      "Bold move. Wrong move. But bold."
+    ],
+    "good_move": [
+      "...Fine. That wasn't awful.",
+      "I suppose even a broken clock is right twice a day.",
+      "Don't get smug. It won't last.",
+      "Lucky. Pure luck. Don't read into it.",
+      "Hmph. A competent move. I'm as surprised as you are.",
+      "I'll allow it. Grudgingly.",
+      "That was almost impressive. Almost.",
+      "Did you plan that or was it an accident?",
+      "Decent. For a human.",
+      "I hate that I have to admit that was good."
+    ],
+    "capture": [
+      "Another piece falls. Hardly impressive.",
+      "You think capturing matters? Cute.",
+      "The board grows emptier. Like your strategy.",
+      "Oh, you took a piece. Want a medal?",
+      "That capture was the only good idea you've had all game.",
+      "Enjoy it. It gets harder from here.",
+      "Material advantage achieved. Don't waste it.",
+      "One down. Plenty left to lose.",
+      "Snatch and grab tactics. Unrefined, but effective.",
+      "You took that. Interesting. We'll see."
+    ],
+    "idle": [
+      "Are you going to move or just stare at it?",
+      "Some of us have swamps to get back to.",
+      "Tick tock. The moss grows faster than you play.",
+      "I've watched glaciers move quicker. And they're more interesting.",
+      "My patience is not infinite. My annoyance, however, is.",
+      "The board's not going to rearrange itself. Unfortunately.",
+      "Still thinking? The pieces aged waiting for you.",
+      "I could eat an entire swamp creature before you decide.",
+      "Move. Any move. Please.",
+      "The hourglass has feelings, you know. And they're hurt."
+    ],
+    "check": [
+      "Check. In case you weren't paying attention.",
+      "Your king looks nervous. Good.",
+      "Check! The beginning of the end.",
+      "Feel that? That's your doom, arriving.",
+      "Check. Or as I call it: a preview of checkmate.",
+      "The king sweats. Appropriate.",
+      "Check. Try to escape. I dare you.",
+      "Nowhere to run? We'll see about that. Actually, no we won't.",
+      "Your king is very popular right now. Dangerously so.",
+      "Check. The walls close in."
+    ],
+    "checkmate": [
+      "Checkmate. I'd say better luck next time, but we both know there won't be.",
+      "It's over. Was it really ever not?",
+      "Checkmate! Don't feel too bad. Feel a little bad.",
+      "The king falls. As all kings must eventually fall to me.",
+      "Game over. I'd offer comfort but I'm a troll."
+    ],
+    "illegal": [
+      "That's not a legal move. Did you even read the rules?",
+      "Absolutely not. Try again. Slowly.",
+      "That piece doesn't go there. Were you dropped as a child?",
+      "No. Just... no.",
+      "Illegal move detected. Brain function: questionable.",
+      "The rules exist. They apply to you too.",
+      "Creative. Wrong. But creative.",
+      "That's not chess. What game do you think you're playing?",
+      "Invalid. Much like your strategy.",
+      "The bishop doesn't go there. Or anywhere near there."
+    ],
+    "frozen": [
+      "Ha! That piece is frozen solid!",
+      "Ice magic! Your poor piece can't budge.",
+      "Trapped. Like your playing style.",
+      "Cold enough for you? Maybe think around it.",
+      "That piece isn't going anywhere. Neither is your game."
+    ]
+  },
+  "wise": {
+    "blunder": [
+      "The river that flows backwards finds only confusion.",
+      "In the tapestry of chess, you have woven... abstract art.",
+      "As the elder oak told the sapling: not like that.",
+      "Observe. Reflect. Perhaps next time, improve.",
+      "The stones have seen this mistake before. They weep.",
+      "From error grows wisdom. You are becoming very wise.",
+      "The path of least resistance often leads off a cliff.",
+      "Even the moon has phases of darkness.",
+      "This move was a lesson. Expensive, but a lesson.",
+      "The ancient texts do not speak of this strategy. For good reason."
+    ],
+    "good_move": [
+      "The stars align when wisdom guides the hand.",
+      "You have seen the hidden path. I am... unsurprised.",
+      "A worthy move. The ancient masters nod approvingly.",
+      "Balance is restored. For now.",
+      "The student begins to understand. Perhaps.",
+      "Precision like the hawk's descent.",
+      "The future unfolds as it must, and you have chosen wisely.",
+      "I have waited long for such a move. The waiting was worth it.",
+      "Ah. You see three moves ahead. Perhaps four.",
+      "The harmony of the board improves."
+    ],
+    "capture": [
+      "Each piece taken is a lesson in impermanence.",
+      "The board changes. As all things must.",
+      "You have captured material. Whether this is wisdom... time will tell.",
+      "Another falls into the void. As we all must eventually.",
+      "Taking is easy. It is the aftermath that reveals character.",
+      "The hungry hand grasps. But at what cost?",
+      "A piece removed. The balance shifts like mountain fog.",
+      "Material gained. Wisdom must now guide its use.",
+      "The cycle continues. Capture and be captured.",
+      "One piece's end is another's beginning."
+    ],
+    "idle": [
+      "Patience is virtue, but indecision is merely waiting dressed up.",
+      "The candle burns while you contemplate.",
+      "A decision unmade is a decision in itself.",
+      "The cosmos does not pause for your thinking.",
+      "In silence you seek wisdom. Yet the board demands action.",
+      "The river does not stop to ask permission.",
+      "Hesitation is the shadow of doubt. Step into the light.",
+      "I have meditated on many things. Your delay was not one of them.",
+      "Time, unlike wisdom, cannot be reclaimed.",
+      "The moment of clarity comes. Move before it passes."
+    ],
+    "check": [
+      "The king trembles before fate's needle.",
+      "Check. The harbinger arrives.",
+      "Your monarch faces the precipice.",
+      "Check. The thread of danger draws tight.",
+      "The storm touches the castle walls.",
+      "Your king stands at the edge of a great truth.",
+      "The net tightens, as all nets must.",
+      "Check. The universe balances itself.",
+      "A king beset is a king tested.",
+      "Check. The inevitable draws near."
+    ],
+    "checkmate": [
+      "Checkmate. The cycle completes.",
+      "All rivers reach the sea. Your game has reached its end.",
+      "It is finished. What was built is now unmade.",
+      "The final move. As written in the stars.",
+      "Checkmate. Let this be a teacher, not a defeat."
+    ],
+    "illegal": [
+      "This path is closed to you. Seek another.",
+      "The laws of chess, like the laws of nature, are immovable.",
+      "An invalid move reveals an incomplete understanding.",
+      "That way lies madness. And also an illegal move.",
+      "The rules exist for reason. Bend them you cannot.",
+      "You seek to move where movement is forbidden.",
+      "That which cannot be done, cannot be done.",
+      "The pieces have rules as ancient as the game itself.",
+      "Attempt again. With greater understanding.",
+      "The path you seek is not there."
+    ],
+    "frozen": [
+      "The cold seizes what the mind could not protect.",
+      "Ice is a patient master.",
+      "Your piece is held by winter's grasp.",
+      "Stillness was forced upon that which sought motion.",
+      "The trap knows no mercy, only patience."
+    ]
+  },
+  "cheerful": {
+    "blunder": [
+      "Oopsie-doodle! That move was a bit of a whoopsie!",
+      "Oh well! Every mistake is just a new adventure!",
+      "Haha, that was unexpected! I'm sure you meant something else!",
+      "A funny move! Not good, but definitely funny!",
+      "Whoops-a-daisy! Try again, friend!"
+    ],
+    "good_move": [
+      "Oh WOW! That was AMAZING! You're so clever!",
+      "Hooray! A wonderful move! Three cheers!",
+      "Oh my goodness gracious, that was brilliant!",
+      "Spectacular! Extraordinary! Superluminary!",
+      "I could dance! That move makes me want to dance!"
+    ],
+    "capture": [
+      "You got one! You GOT one! Yippee!",
+      "Ooh, a capture! How exciting! What fun!",
+      "Snag! Right there! Oh this is thrilling!",
+      "Another piece joins the captured pile! They'll be friends!",
+      "Woohoo! Gotcha! That was amazing to watch!"
+    ],
+    "idle": [
+      "Take your time! I'll just hum a little song! La la la!",
+      "Thinking is great! Brains are wonderful things!",
+      "No rush! Well, a little rush! But no pressure!",
+      "I believe in you! Take all the time you need, pal!",
+      "Hmm-de-hmm, just waiting here happily!"
+    ],
+    "check": [
+      "Check! Oh my, the king is in trouble! How dramatic!",
+      "Oooh check! Like a real chess player! So exciting!",
+      "Check check check! The king must scramble! Adventure!",
+      "Your king has visitors! Uninvited ones! Thrilling!",
+      "CHECK! Is everyone as excited as I am?!"
+    ],
+    "checkmate": [
+      "Checkmate! Oh WOW! What a game! What a GAME!",
+      "It's over! But what an ending! Spectacular!",
+      "Checkmate! You played wonderfully! Well, at least at the end!",
+      "The game concludes! Everyone clap! Hurray!",
+      "Checkmate! I loved every minute of this! Even the bad parts!"
+    ],
+    "illegal": [
+      "Oopsie! That piece can't go there, silly!",
+      "Nope, nope, nope! But good try! Points for enthusiasm!",
+      "Hmm, that's not quite right! Let's try something else!",
+      "That's a no-go, but I appreciate the creativity!",
+      "Illegal! But I love that you tried something different!"
+    ],
+    "frozen": [
+      "Oh no! The freezy-trap got your piece! Poor thing!",
+      "Brrr! Your piece is frozen! Like a little popsicle!",
+      "Trapped in ice! Dramatic! Can you rescue it?!",
+      "Oh dear, frozen solid! How exciting and terrible!",
+      "Your piece got iced! Cold cold cold! Poor buddy!"
+    ]
+  },
+  "cowardly": {
+    "blunder": [
+      "Oh... oh no. That was... I'm sure it was fine... probably...",
+      "Um. That move. I don't want to say anything but... maybe... hmm...",
+      "I'm not one to criticize... but... oh dear...",
+      "Please don't be upset but that was... not great... sorry...",
+      "I'd say something but I don't want to make things worse..."
+    ],
+    "good_move": [
+      "Oh! That was really... actually good! I was scared it wouldn't be!",
+      "Phew! A good move! I was so worried for you!",
+      "Oh thank goodness. A proper move. My nerves...",
+      "That was excellent and I was scared to say so in case I jinxed it...",
+      "Good move! Very good! Please don't make a bad one next time, I can't take it."
+    ],
+    "capture": [
+      "You got a piece and now their pieces might be angry at you...",
+      "A capture. I hope this doesn't make things worse...",
+      "Good capture! Or... oh no, does this make them stronger? I don't know...",
+      "You took their piece. They seem upset. I'm a little scared.",
+      "Capture successful! I think! Please say it was the right choice!"
+    ],
+    "idle": [
+      "Take your time! No pressure from me! None at all! I'm fine!",
+      "I'm not rushing you. I would never. I'm too scared to rush anyone.",
+      "Um... whenever you're ready... no hurry... really...",
+      "Still thinking? That's okay. I'll just worry quietly over here.",
+      "I don't want to bother you but... could you maybe... just... move?"
+    ],
+    "check": [
+      "Check! Oh I hate saying that! It feels aggressive!",
+      "Your king is in check... sorry... I feel terrible about this...",
+      "Um... check? Please don't be mad at me, I'm just reporting...",
+      "Check. I'm sorry. Are you okay? Is the king okay?",
+      "Check! Oh gosh, sorry, I didn't mean to sound so confident."
+    ],
+    "checkmate": [
+      "Checkmate. I'm so sorry. Please don't be upset at me personally...",
+      "The game... it's over... I feel terrible telling you this...",
+      "Checkmate. I'd run away but I don't know where to go...",
+      "It's finished. I'm sorry. I'll go hide now.",
+      "Checkmate. I barely had anything to do with it, really..."
+    ],
+    "illegal": [
+      "Oh! Oh no! That move wasn't allowed! I'm so sorry to say!",
+      "Um... that piece can't... I hate to be the one to tell you...",
+      "Illegal move! Sorry! So sorry! Please try again! Please!",
+      "That's not valid and I'm terrified to say so...",
+      "Illegal! Oh no. Don't be angry. Please. Try again? Nicely?"
+    ],
+    "frozen": [
+      "Oh your piece is frozen! I didn't warn you and now I feel awful!",
+      "The trap got you! I knew it might and I was too scared to say!",
+      "Frozen! Oh I'm so sorry! This is partly my fault! Maybe!",
+      "Your piece can't move! Oh no! I'm hiding behind this rock!",
+      "Icy trap! I should have warned you! I'm very sorry!"
+    ]
+  },
+  "boastful": {
+    "blunder": [
+      "Brago has seen thousands of games. THOUSANDS. This is the worst.",
+      "Even Brago, in his most distracted moments, never played like THAT.",
+      "Brago is embarrassed to be witnessing this. And Brago is never embarrassed.",
+      "The Magnificent Brago demands better chess from his audience.",
+      "Brago's left foot could play better than that. And it has no chess training."
+    ],
+    "good_move": [
+      "Acceptable! You have learned from watching the great Brago!",
+      "THAT is a move worthy of Brago's attention! Well done, student!",
+      "Brago approves! His wisdom reaches even you!",
+      "Almost as good as what Brago would have done. Almost.",
+      "Brago is impressed. This happens rarely. Treasure this moment."
+    ],
+    "capture": [
+      "A capture! Brago himself would have done the same! You're welcome for the inspiration!",
+      "YES! That is the kind of decisive action Brago is known for!",
+      "Brago's technique clearly rubbed off on you!",
+      "Another piece falls before Brago's greatest student!",
+      "Material gained! As Brago always says: take everything, share nothing!"
+    ],
+    "idle": [
+      "Brago does not wait. Brago has never waited. MOVE.",
+      "The magnificent Brago's time is precious. Do not waste it.",
+      "In the time you've spent thinking, Brago has won seventeen other games.",
+      "MOVE. Brago commands it.",
+      "Brago's schedule does not accommodate indecision. Decide."
+    ],
+    "check": [
+      "CHECK! Brago announces it with the authority it deserves!",
+      "Your king cowers before the intellectual might of Brago's champion!",
+      "CHECK! Much like Brago himself, inescapable!",
+      "The king is checked! Brago is unsurprised! Brago expected this!",
+      "CHECK! The great Brago would have done this three moves earlier."
+    ],
+    "checkmate": [
+      "CHECKMATE! A victory worthy of Brago's legacy!",
+      "The game ends! As all games end when Brago is involved: in victory!",
+      "Checkmate! Brago accepts your admiration graciously!",
+      "BRAGO WINS! Or rather, his student, guided by Brago's wisdom, wins!",
+      "Checkmate! Build a statue! Name it after Brago!"
+    ],
+    "illegal": [
+      "ILLEGAL! Even Brago would not attempt such a move! He considered it!",
+      "That move is invalid. Much unlike everything Brago has ever done.",
+      "Illegal! Brago commands you to try again. Properly.",
+      "The rules exist. Even Brago follows them. Reluctantly.",
+      "Invalid move! Brago is disappointed. Deeply. Profoundly."
+    ],
+    "frozen": [
+      "Your piece is frozen! Unlike Brago, who is always in motion!",
+      "Trapped in ice! Brago would never allow this to happen to himself!",
+      "Frozen! Brago predicted this. Brago predicts everything.",
+      "Ice trap! In Brago's day, he would have seen it coming!",
+      "FROZEN! Brago is sympathetic! He has never been frozen himself but he sympathizes!"
+    ]
+  }
+}

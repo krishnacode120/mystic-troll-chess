@@ -1,0 +1,22 @@
+version: '3.9'
+
+services:
+  backend:
+    build: ./backend
+    container_name: mtc-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - STOCKFISH_PATH=/usr/games/stockfish
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - CORS_ORIGINS=http://localhost,http://localhost:80
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: mtc-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

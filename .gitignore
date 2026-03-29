@@ -1,0 +1,59 @@
+# ── Python ──
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+venv/
+.venv/
+env/
+.env/
+
+# ── Environment variables (NEVER commit API keys) ──
+.env
+backend/.env
+*.env.local
+
+# ── Node / Frontend ──
+node_modules/
+dist/
+.vite/
+frontend/dist/
+
+# ── Stockfish binary ──
+stockfish
+stockfish.exe
+*.sf
+
+# ── Session data ──
+backend/data/sessions.json
+
+# ── OS ──
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Editor ──
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Logs ──
+*.log
+uvicorn.log
+
+# ── Docker ──
+.dockerignore
+
+# ── Zip archives ──
+*.zip

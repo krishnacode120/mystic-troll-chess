@@ -1,0 +1,362 @@
+/* ============================================================
+   MYSTIC TROLL CHESS v5 — 2D STONE BOARD CSS
+   ============================================================ */
+
+/* Stone SVG textures as data URIs */
+:root {
+  --stone-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeBlend in='SourceGraphic' mode='multiply'/%3E%3C/filter%3E%3Crect width='60' height='60' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+  --stone-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeBlend in='SourceGraphic' mode='multiply'/%3E%3C/filter%3E%3Crect width='60' height='60' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+  --sq-light-base: #d4b896;
+  --sq-dark-base:  #7a4a2a;
+  --glow-gold: rgba(201,162,39,0.55);
+  --glow-purple: rgba(139,92,246,0.4);
+}
+
+/* ── Wrapper ── */
+.board2d-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0.5rem;
+}
+
+.board2d-container {
+  display: grid;
+  grid-template-areas:
+    ".     grid  ."
+    "ranks grid  ."
+    ".     files .";
+  grid-template-columns: 20px 1fr 20px;
+  grid-template-rows:    20px 1fr 20px;
+  position: relative;
+  width:  min(calc(100vh - 3rem), calc(100vw - 560px), 680px);
+  height: min(calc(100vh - 3rem), calc(100vw - 560px), 680px);
+  min-width: 360px; min-height: 360px;
+}
+
+.rank-labels { grid-area: ranks; display: flex; flex-direction: column; }
+.file-labels { grid-area: files; display: flex; flex-direction: row; }
+.rank-label, .file-label {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.62rem; color: var(--text-secondary);
+  font-family: var(--font-ui); user-select: none;
+}
+
+/* ── The 8×8 Grid — Stone Board ── */
+.board2d-grid {
+  grid-area: grid;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows:    repeat(8, 1fr);
+  border: 4px solid #5a3010;
+  border-radius: 4px;
+  overflow: hidden;
+  /* Magic glow effect */
+  box-shadow:
+    0 0 0 1px #3a1a08,
+    0 0 20px var(--glow-gold),
+    0 0 50px var(--glow-purple),
+    0 0 80px rgba(0,0,0,0.8),
+    inset 0 0 30px rgba(0,0,0,0.3);
+  animation: board-breathe 4s ease-in-out infinite;
+}
+
+@keyframes board-breathe {
+  0%, 100% { box-shadow: 0 0 0 1px #3a1a08, 0 0 20px var(--glow-gold), 0 0 50px var(--glow-purple), 0 0 80px rgba(0,0,0,0.8); }
+  50%       { box-shadow: 0 0 0 1px #3a1a08, 0 0 30px var(--glow-gold), 0 0 70px var(--glow-purple), 0 0 80px rgba(0,0,0,0.8); }
+}
+
+/* ── Squares ── */
+.sq {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: filter 0.1s;
+  overflow: hidden;
+}
+
+.sq-light {
+  background-color: var(--sq-light-base);
+  background-image: var(--stone-light);
+  background-size: 60px 60px;
+}
+
+.sq-dark {
+  background-color: var(--sq-dark-base);
+  background-image: var(--stone-dark);
+  background-size: 60px 60px;
+}
+
+.sq:hover { filter: brightness(1.14); }
+
+.sq-selected {
+  background-color: #c8b400 !important;
+  background-image: none !important;
+  box-shadow: inset 0 0 0 3px rgba(255,255,255,0.4);
+}
+
+.sq-last-move { background-color: rgba(200,180,0,0.42) !important; background-image: none !important; }
+
+.sq-check {
+  background: radial-gradient(circle at center, #ff5555 0%, #cc0000 55%, rgba(200,0,0,0.4) 100%) !important;
+  animation: check-pulse 1s ease-in-out infinite;
+}
+
+@keyframes check-pulse {
+  0%, 100% { box-shadow: inset 0 0 12px rgba(255,0,0,0.7); }
+  50%       { box-shadow: inset 0 0 28px rgba(255,0,0,1);   }
+}
+
+.sq-anim-land { animation: land-flash 0.35s ease-out; }
+
+@keyframes land-flash {
+  0%   { background-color: rgba(255,255,255,0.55); }
+  100% { background-color: transparent; }
+}
+
+/* ── Legal indicators ── */
+.legal-indicator {
+  position: absolute; pointer-events: none; z-index: 2;
+}
+
+.legal-dot {
+  width: 28%; height: 28%;
+  background: rgba(0,0,0,0.26);
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(0,0,0,0.3);
+}
+
+.legal-capture {
+  inset: 0;
+  border: 4px solid rgba(0,0,0,0.32);
+  background: transparent;
+  border-radius: 0;
+}
+
+/* ── Pieces — floating/breathing animation ── */
+.piece {
+  position: relative; z-index: 3;
+  font-size: clamp(1.6rem, 5.5vw, 3.4rem);
+  line-height: 1; user-select: none; cursor: pointer;
+}
+
+.piece-w {
+  color: #fff;
+  filter:
+    drop-shadow(0 1px 0 #555)
+    drop-shadow(0 2px 6px rgba(0,0,0,0.7))
+    drop-shadow(0 0 8px rgba(255,255,220,0.3));
+}
+
+.piece-b {
+  color: #1a0d00;
+  filter:
+    drop-shadow(0 1px 0 #888)
+    drop-shadow(0 2px 6px rgba(0,0,0,0.6))
+    drop-shadow(0 0 8px rgba(80,40,0,0.4));
+}
+
+.piece-frozen {
+  filter: drop-shadow(0 0 10px #38bdf8) drop-shadow(0 0 4px #60a5fa) !important;
+  animation: freeze-pulse 1.5s ease-in-out infinite !important;
+}
+
+@keyframes freeze-pulse {
+  0%, 100% { filter: drop-shadow(0 0 6px #38bdf8); }
+  50%       { filter: drop-shadow(0 0 18px #7dd3fc); }
+}
+
+.frozen-overlay {
+  position: absolute; top: -5px; right: -5px;
+  font-size: 0.5em; opacity: 0.9;
+}
+
+/* ── Effect badges ── */
+.effect-badge {
+  position: absolute; top: 2px; right: 2px;
+  font-size: clamp(0.5rem, 1.5vw, 0.82rem);
+  z-index: 4; line-height: 1; pointer-events: none;
+  animation: eff-pulse 2.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 3px rgba(0,0,0,0.7));
+}
+
+.eff-mine    { animation-delay: 0s; }
+.eff-trap    { animation-delay: 0.5s; }
+.eff-slip    { animation-delay: 1s; }
+
+@keyframes eff-pulse {
+  0%, 100% { transform: scale(1);    opacity: 0.88; }
+  50%       { transform: scale(1.2); opacity: 1;    }
+}
+
+/* ── Fog of war ── */
+.fog-overlay {
+  position: absolute; inset: 0;
+  background: rgba(8,4,20,0.85);
+  z-index: 5;
+}
+.fog-overlay::after {
+  content: '🌫️'; position: absolute;
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  font-size: 1.1rem; opacity: 0.45;
+}
+
+/* ── Flip btn ── */
+.flip-btn {
+  position: absolute; top: -26px; right: 0;
+  background: var(--bg-card); border: 1px solid var(--border-arcane);
+  border-radius: 6px; color: var(--text-secondary);
+  padding: 2px 8px; font-size: 0.8rem; cursor: pointer;
+  transition: all 0.2s; z-index: 10;
+}
+.flip-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ── PvP turn badge on board ── */
+.pvp-turn-badge {
+  position: absolute; top: -26px; left: 0;
+  background: var(--bg-card); border: 1px solid var(--purple);
+  border-radius: 6px; color: var(--purple);
+  padding: 2px 10px; font-size: 0.78rem; font-family: var(--font-ui);
+  z-index: 10;
+}
+
+/* ── Speech bubble (TrollDialogue) ── */
+.speech-bubble-wrapper {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  gap: 0.7rem;
+  z-index: 20;
+  max-width: 520px;
+  width: calc(100% - 2rem);
+}
+
+.troll-avatar-bubble {
+  font-size: 2.8rem;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.6));
+}
+
+.speech-bubble {
+  position: relative;
+  background: rgba(15, 10, 30, 0.96);
+  border: 2px solid var(--bubble-accent, var(--gold));
+  border-radius: 16px;
+  padding: 0.9rem 1.1rem 0.7rem;
+  flex: 1;
+  box-shadow:
+    0 0 20px rgba(0,0,0,0.5),
+    0 0 35px color-mix(in srgb, var(--bubble-accent, var(--gold)) 25%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+/* Speech bubble tail pointing left toward avatar */
+.bubble-tail {
+  position: absolute;
+  left: -12px; bottom: 16px;
+  width: 0; height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-right: 12px solid var(--bubble-accent, var(--gold));
+}
+
+.bubble-header {
+  display: flex; align-items: center; gap: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.bubble-name {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: var(--bubble-accent, var(--gold));
+  font-weight: bold;
+}
+
+.bubble-ai-badge {
+  font-size: 0.65rem;
+  background: rgba(139,92,246,0.25);
+  border: 1px solid var(--purple);
+  border-radius: 4px;
+  padding: 0 0.3rem;
+  color: #c4b5fd;
+  font-family: var(--font-ui);
+}
+
+.bubble-text {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  font-style: italic;
+  line-height: 1.45;
+  font-family: var(--font-ui);
+  margin: 0;
+}
+
+.bubble-reaction {
+  margin-top: 0.4rem;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  font-family: var(--font-ui);
+}
+
+/* ── Check/promotion/bottom controls ── */
+.sq-check { background: radial-gradient(circle at center, #ff5555 0%, #cc0000 55%, rgba(200,0,0,0.4) 100%) !important; }
+
+.promotion-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.78);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 200; backdrop-filter: blur(6px);
+}
+
+.promotion-dialog {
+  background: var(--bg-panel);
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  padding: 1.8rem 2.2rem;
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  box-shadow: 0 0 50px rgba(201,162,39,0.35);
+}
+
+.promotion-title { font-family: var(--font-body); font-size: 1.1rem; color: var(--gold-light); }
+
+.promotion-pieces { display: flex; gap: 0.8rem; }
+
+.promotion-piece {
+  display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+  width: 80px; padding: 0.8rem 0.5rem;
+  background: var(--bg-card);
+  border: 2px solid var(--border-arcane); border-radius: 12px;
+  cursor: pointer; transition: all 0.18s; color: var(--text-primary);
+}
+
+.promotion-piece:hover {
+  border-color: var(--gold); background: var(--bg-card-hover);
+  transform: translateY(-4px); box-shadow: 0 8px 24px rgba(201,162,39,0.3);
+}
+
+.promo-icon { font-size: 2.5rem; line-height: 1; }
+.promo-name { font-size: 0.7rem; color: var(--text-secondary); font-family: var(--font-ui); }
+
+.promotion-cancel {
+  background: transparent; border: 1px solid var(--border-arcane);
+  border-radius: 8px; color: var(--text-secondary);
+  padding: 0.4rem 1.2rem; cursor: pointer; font-family: var(--font-ui); font-size: 0.82rem;
+  transition: all 0.2s;
+}
+.promotion-cancel:hover { border-color: #dc2626; color: #f87171; }
+
+.bottom-controls { margin-top: auto; display: flex; flex-direction: column; gap: 0.4rem; }
+
+.sound-btn {
+  padding: 0.5rem; background: transparent;
+  border: 1px solid var(--border-arcane); border-radius: 8px;
+  color: var(--text-secondary); cursor: pointer;
+  font-family: var(--font-ui); font-size: 0.82rem; transition: all 0.2s;
+}
+.sound-btn:hover { border-color: var(--purple); color: var(--purple); }
